@@ -12,15 +12,18 @@ import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import ScrollProgress from './components/ScrollProgress';
 import ScrollTop from './components/ScrollTop';
+import BottomNav from './components/BottomNav';
+import { useI18n } from './i18n/LanguageContext';
 
 function App() {
+  const { t } = useI18n();
   return (
     <>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-900"
       >
-        Aller au contenu principal
+        {t('skip')}
       </a>
       <CustomCursor />
       <ScrollProgress />
@@ -38,6 +41,7 @@ function App() {
       </main>
       <Footer />
       <ScrollTop />
+      <BottomNav />
     </>
   );
 }

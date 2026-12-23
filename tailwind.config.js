@@ -11,10 +11,10 @@ export default {
           dark: '#0891b2',
         },
         surface: {
-          DEFAULT: '#0a0a0b',
-          soft: '#111113',
-          raised: '#18181b',
-          border: '#27272a',
+          DEFAULT: '#060a12',
+          soft: '#0b111c',
+          raised: '#111a28',
+          border: '#1c2738',
         },
       },
       fontFamily: {

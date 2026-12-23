@@ -22,17 +22,24 @@ export const portfolio = {
     quote: "Il n'y a pas de problème sans solution.",
   },
 
+  // Envoi du formulaire de contact (service FormSubmit, sans serveur).
+  // Les messages sont transférés à l'adresse indiquée à la fin de l'URL.
+  // Pour changer de service (Formspree, EmailJS...), modifie simplement cette URL.
+  contactForm: {
+    endpoint: 'https://formsubmit.co/ajax/safilaureat@gmail.com',
+  },
+
   social: {
     github: 'https://github.com/Safidy23',
     linkedin: 'https://www.linkedin.com/in/safilaureat',
-    facebook: 'https://facebook.com/Safilaureat.Randriamahafaly',
+    facebook: 'https://www.facebook.com/profile.php?id=100070846701466',
     instagram: 'https://instagram.com/Safilaureat.Randriamahafaly',
   },
 
   stats: [
-    { label: 'Projets déployés', value: 2 },
+    { label: 'Projets déployés', value: 4 },
     { label: 'Technologies maîtrisées', value: 10 },
-    { label: 'Expériences', value: 4 },
+    { label: 'Projets en cours de réalisation', value: 15 },
   ],
 
   about: {
@@ -50,43 +57,44 @@ export const portfolio = {
     {
       category: 'Frontend',
       items: [
-        { name: 'HTML', icon: 'FileCode', description: 'Structure sémantique des pages web' },
-        { name: 'CSS', icon: 'Palette', description: 'Mise en forme et responsive design' },
-        { name: 'JavaScript', icon: 'Braces', description: 'Logique et interactivité côté client' },
-        { name: 'React', icon: 'Atom', description: 'Interfaces utilisateur modernes et réactives' },
-        { name: 'Angular', icon: 'Shield', description: 'Framework front-end structuré en TypeScript' },
-        { name: 'Tailwind CSS', icon: 'Wind', description: 'Framework CSS utility-first' },
+        { name: 'HTML', description: 'Structure sémantique des pages web' },
+        { name: 'CSS', description: 'Mise en forme et responsive design' },
+        { name: 'JavaScript', description: 'Logique et interactivité côté client' },
+        { name: 'React', description: 'Interfaces utilisateur modernes et réactives' },
+        { name: 'Angular', description: 'Framework front-end structuré en TypeScript' },
+        { name: 'Tailwind CSS', description: 'Framework CSS utility-first' },
       ],
     },
     {
       category: 'Backend',
       items: [
-        { name: 'PHP', icon: 'Server', description: 'Développement backend côté serveur' },
-        { name: 'Laravel', icon: 'Layers', description: 'Framework PHP robuste et élégant' },
-        { name: 'Java', icon: 'Coffee', description: 'Programmation orientée objet et applications robustes' },
-        { name: 'C++', icon: 'Cpu', description: 'Programmation performante et algorithmique' },
+        { name: 'PHP', description: 'Développement backend côté serveur' },
+        { name: 'Laravel', description: 'Framework PHP robuste et élégant' },
+        { name: 'Java', description: 'Programmation orientée objet et applications robustes' },
+        { name: 'C++', description: 'Programmation performante et algorithmique' },
       ],
     },
     {
       category: 'Mobile',
       items: [
-        { name: 'Flutter', icon: 'Smartphone', description: 'Applications mobiles cross-platform' },
+        { name: 'Flutter', description: 'Applications mobiles cross-platform' },
+        { name: 'Android Studio', description: 'IDE officiel pour développer des applications Android' },
       ],
     },
     {
       category: 'Base de données',
       items: [
-        { name: 'MySQL', icon: 'Database', description: 'Système de gestion de base de données relationnelle' },
-        { name: 'PostgreSQL', icon: 'Database', description: 'Base de données relationnelle avancée' },
-        { name: 'SQLite', icon: 'Database', description: 'Base de données légère et embarquée' },
+        { name: 'MySQL', description: 'Système de gestion de base de données relationnelle' },
+        { name: 'PostgreSQL', description: 'Base de données relationnelle avancée' },
+        { name: 'SQLite', description: 'Base de données légère et embarquée' },
       ],
     },
     {
       category: 'Outils',
       items: [
-        { name: 'Git', icon: 'GitBranch', description: 'Gestion de versions du code' },
-        { name: 'GitHub', icon: 'Github', description: 'Hébergement et collaboration de code' },
-        { name: 'VS Code', icon: 'Code2', description: 'Éditeur de code principal' },
+        { name: 'Git', description: 'Gestion de versions du code' },
+        { name: 'GitHub', description: 'Hébergement et collaboration de code' },
+        { name: 'VS Code', description: 'Éditeur de code principal' },
       ],
     },
   ],
@@ -111,51 +119,64 @@ export const portfolio = {
       demo: 'https://safidy23.github.io/www.voyage.com/',
     },
     {
-      title: 'Voyage Explorer',
+      title: 'ISSTM — Site institutionnel',
       description:
-        'Site vitrine d’agence de voyage : destinations populaires, réservation et formulaire de contact.',
+        'Site web officiel de l’Institut Supérieur des Sciences et Technologies de Mahajanga : présentation, actualités, galerie et inscription.',
       details:
-        "Page d'accueil d'une agence de voyage fictive avec une section héros, une liste de destinations populaires et un formulaire de contact. Déployée sur GitHub Pages.",
+        'Site institutionnel en ligne de l’ISSTM (Mahajanga), présentant l’établissement, la vie étudiante, les actualités, la galerie photo et la procédure d’inscription, avec un formulaire de contact. Il propose une recherche, un mode clair/sombre et un choix de langue.',
       features: [
-        'Section héros avec appel à l’action',
-        'Cartes de destinations populaires',
-        'Formulaire de contact',
-        'Déploiement via GitHub Pages',
+        'Pages Établissement, Vie étudiante, Actualités et Galerie',
+        'Inscription en ligne et page de contact',
+        'Recherche dans le site',
+        'Mode clair / sombre et choix de la langue',
+        'Interface responsive',
       ],
-      image: '/images/projects/voyage-explorer.png',
-      technologies: ['HTML', 'CSS', 'JavaScript'],
+      image: '/images/projects/isstm.png',
+      technologies: ['PHP', 'Laravel', 'React', 'JavaScript', 'Tailwind CSS'],
       category: 'Web',
-      github: 'https://github.com/Safidy23/travel-site',
-      demo: 'https://safidy23.github.io/travel-site/',
+      github: 'https://github.com/Safidy23/isstm-site',
+      demo: 'https://isstm.gasycoder.com',
     },
   ],
 
   experiences: [
     {
-      period: '[ANNÉE]',
+      period: '2024',
       role: 'Développeur Logiciel',
-      organization: '[ORGANISATION]',
+      organization: 'Bibliothèque Numérique de Mahajanga, ISSTM',
       description:
         'Conception et développement d’applications web et mobiles : sites web, applications Flutter, logiciels de gestion.',
       technologies: ['PHP', 'Laravel', 'Flutter', 'Java'],
     },
     {
-      period: '[ANNÉE]',
+      period: '2025',
       role: 'Chargé du montage de projet',
-      organization: '[ORGANISATION]',
       description:
         'Participation au montage et à la structuration de projets techniques, de l’idée à la mise en œuvre.',
+      missions: [
+        'Analyser les besoins et définir les objectifs du projet',
+        'Rédiger le cahier des charges et structurer les différentes étapes',
+        'Planifier les tâches, les ressources et le calendrier de réalisation',
+        'Coordonner les intervenants et suivre l’avancement du projet',
+        'Préparer et présenter les documents de projet',
+      ],
       technologies: [],
     },
     {
-      period: '[ANNÉE]',
+      period: '2025',
       role: 'Animateur',
-      organization: '[ORGANISATION]',
       description: 'Animation d’activités et encadrement de groupes.',
+      missions: [
+        'Concevoir et animer des activités pour des groupes de participants',
+        'Encadrer les groupes et veiller à leur sécurité et à leur bonne entente',
+        'Communiquer clairement, motiver et fédérer les participants',
+        'Travailler en équipe avec les autres animateurs et les responsables',
+        'Gérer les imprévus avec calme et sens des responsabilités',
+      ],
       technologies: [],
     },
     {
-      period: '[ANNÉE]',
+      period: '2024 - Présent',
       role: 'Développeur indépendant',
       organization: 'Projets personnels',
       description:
@@ -188,8 +209,7 @@ export const portfolio = {
     },
     {
       degree: 'Formation en Cybersécurité',
-      institution: '[ÉTABLISSEMENT]',
-      year: '[ANNÉE]',
+      year: '2025',
       field: 'Cybersécurité',
       icon: 'ShieldCheck',
     },
@@ -198,32 +218,26 @@ export const portfolio = {
   services: [
     {
       title: 'Développement Web',
-      icon: 'Globe',
       description: 'Création de sites web modernes, performants et responsives.',
     },
     {
       title: 'Applications Web & Mobiles',
-      icon: 'AppWindow',
       description: 'Conception d’applications web et mobiles complètes et sur mesure (Flutter).',
     },
     {
       title: 'UI/UX',
-      icon: 'PenTool',
       description: 'Conception d’interfaces intuitives centrées sur l’utilisateur.',
     },
     {
       title: 'Backend & API',
-      icon: 'Server',
       description: 'Développement d’API robustes et de logique métier côté serveur.',
     },
     {
       title: 'Base de données',
-      icon: 'Database',
       description: 'Conception et optimisation de bases de données relationnelles.',
     },
     {
       title: 'Maintenance',
-      icon: 'Wrench',
       description: 'Suivi, correction et amélioration continue des applications existantes.',
     },
   ],

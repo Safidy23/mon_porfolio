@@ -1,14 +1,15 @@
-import { portfolio } from '../data/portfolio';
+import { useI18n } from '../i18n/LanguageContext';
 import Reveal from './Reveal';
 
 export default function Process() {
+  const { t, c } = useI18n();
   return (
-    <section id="process" className="section-container py-8 sm:py-12">
+    <section id="process" className="section-container py-12 sm:py-20">
       <Reveal>
-        <p className="font-mono text-sm font-medium text-accent">07. Méthode</p>
-        <h2 className="section-heading mt-2">Mon processus</h2>
+        <p className="font-mono text-sm font-medium text-accent">{t('process.kicker')}</p>
+        <h2 className="section-heading mt-2">{t('process.title')}</h2>
         <p className="section-subheading">
-          Une méthode de travail claire, du premier échange à la mise en ligne.
+          {t('process.subtitle')}
         </p>
       </Reveal>
 
@@ -16,7 +17,7 @@ export default function Process() {
         <div className="absolute left-6 top-0 hidden h-full w-px bg-zinc-200 dark:bg-white/10 sm:block lg:left-1/2" />
 
         <div className="space-y-6 lg:space-y-0">
-          {portfolio.process.map((step, index) => (
+          {c.process.map((step, index) => (
             <Reveal
               key={step.step}
               delay={index * 0.08}

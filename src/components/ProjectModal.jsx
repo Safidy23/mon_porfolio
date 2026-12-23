@@ -1,8 +1,11 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Github, X } from 'lucide-react';
+import TechIcon from './TechIcon';
+import { useI18n } from '../i18n/LanguageContext';
 
 export default function ProjectModal({ project, onClose }) {
+  const { t } = useI18n();
   useEffect(() => {
     if (!project) return undefined;
 
@@ -49,7 +52,7 @@ export default function ProjectModal({ project, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              aria-label="Fermer la fenêtre"
+              aria-label={t('modal.close')}
               className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-zinc-700 shadow-md transition-colors hover:text-accent dark:bg-zinc-800/90 dark:text-zinc-200"
             >
               <X size={18} />
@@ -76,7 +79,7 @@ export default function ProjectModal({ project, onClose }) {
               {project.features?.length > 0 && (
                 <div className="mt-6">
                   <h4 className="text-sm font-semibold text-zinc-900 dark:text-white">
-                    Fonctionnalités
+                    {t('modal.features')}
                   </h4>
                   <ul className="mt-2 space-y-1.5">
                     {project.features.map((feature) => (
@@ -92,23 +95,27 @@ export default function ProjectModal({ project, onClose }) {
                 </div>
               )}
 
+              {project.technologies?.length > 0 && (
               <div className="mt-6">
                 <h4 className="text-sm font-semibold text-zinc-900 dark:text-white">
-                  Technologies
+                  {t('modal.tech')}
                 </h4>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent"
                     >
+                      <TechIcon name={tech} size={16} />
                       {tech}
                     </span>
                   ))}
                 </div>
               </div>
+              )}
 
               <div className="mt-8 flex flex-wrap gap-3">
+                {project.github && (
                 <a
                   href={project.github}
                   target="_blank"
@@ -116,17 +123,22 @@ export default function ProjectModal({ project, onClose }) {
                   className="btn-secondary !py-2.5 text-sm"
                 >
                   <Github size={16} />
-                  Code source
+                  {t('modal.source')}
                 </a>
-                <a
+                )}
+                {project.demo ? (
+                  <a
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-primary !py-2.5 text-sm"
                 >
                   <ExternalLink size={16} />
-                  Voir la démo
+                  {t('modal.demo')}
                 </a>
+                  ) : (
+                  <span className="inline-flex items-center rounded-full border border-zinc-300 px-4 py-2 text-sm text-zinc-500 dark:border-white/15 dark:text-zinc-400">{t('projects.soon')}</span>
+                  )}
               </div>
             </div>
           </motion.div>

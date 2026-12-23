@@ -1,13 +1,13 @@
 import { forwardRef, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Github } from 'lucide-react';
-import { portfolio } from '../data/portfolio';
+import TechIcon from './TechIcon';
+import { useI18n } from '../i18n/LanguageContext';
 import Reveal from './Reveal';
 import ProjectModal from './ProjectModal';
 
-const FILTERS = ['Tous', ...new Set(portfolio.projects.map((project) => project.category))];
-
 const ProjectCard = forwardRef(function ProjectCard({ project, onOpen }, ref) {
+  const { t } = useI18n();
   return (
     <motion.div
       ref={ref}
@@ -22,7 +22,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen }, ref) {
         type="button"
         onClick={() => onOpen(project)}
         className="relative aspect-video w-full overflow-hidden text-left"
-        aria-label={`Voir les détails du projet ${project.title}`}
+        aria-label={t('projects.details', { title: project.title })}
       >
         <img
           src={project.image}
@@ -32,7 +32,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen }, ref) {
         />
         <div className="absolute inset-0 flex items-end justify-center gap-3 bg-gradient-to-t from-zinc-950/80 via-zinc-950/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           <span className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-900 transition-transform duration-300 translate-y-2 group-hover:translate-y-0">
-            Voir le projet
+            {t('projects.view')}
           </span>
         </div>
       </button>
@@ -49,17 +49,19 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen }, ref) {
         </p>
 
         <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.technologies.map((tech) => (
+          {project.technologies?.map((tech) => (
             <span
               key={tech}
-              className="rounded-md bg-zinc-100 px-2 py-1 text-[11px] font-medium text-zinc-600 dark:bg-white/5 dark:text-zinc-400"
+              className="inline-flex items-center gap-1.5 rounded-md bg-zinc-100 px-2 py-1 text-[11px] font-medium text-zinc-600 dark:bg-white/5 dark:text-zinc-400"
             >
+              <TechIcon name={tech} size={14} />
               {tech}
             </span>
           ))}
         </div>
 
         <div className="mt-5 flex items-center gap-4 border-t border-zinc-200/70 pt-4 dark:border-white/10">
+          {project.github && (
           <a
             href={project.github}
             target="_blank"
@@ -68,9 +70,11 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen }, ref) {
             className="link-underline inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 hover:text-accent dark:text-zinc-400"
           >
             <Github size={15} />
-            Code
+            {t('projects.code')}
           </a>
-          <a
+          )}
+          {project.demo ? (
+            <a
             href={project.demo}
             target="_blank"
             rel="noopener noreferrer"
@@ -78,8 +82,11 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen }, ref) {
             className="link-underline inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 hover:text-accent dark:text-zinc-400"
           >
             <ExternalLink size={15} />
-            Démo
+            {t('projects.demo')}
           </a>
+            ) : (
+            <span className="text-xs text-zinc-500 dark:text-zinc-400">{t('projects.soon')}</span>
+            )}
         </div>
       </div>
     </motion.div>
@@ -87,28 +94,36 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onOpen }, ref) {
 });
 
 export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState('Tous');
-  const [selectedProject, setSelectedProject] = useState(null);
+  const { t, c } = useI18n();
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [selectedImage, setSelectedImage] = useState(null);
+
+  const filters = useMemo(
+    () => ['all', ...new Set(c.projects.map((project) => project.category))],
+    [c]
+  );
 
   const filteredProjects = useMemo(() => {
-    if (activeFilter === 'Tous') return portfolio.projects;
-    return portfolio.projects.filter((project) => project.category === activeFilter);
-  }, [activeFilter]);
+    if (activeFilter === 'all') return c.projects;
+    return c.projects.filter((project) => project.category === activeFilter);
+  }, [activeFilter, c]);
+
+  // On retient l'image (identifiant stable) pour que la fenêtre suive le changement de langue.
+  const selectedProject = c.projects.find((project) => project.image === selectedImage) || null;
 
   return (
-    <section id="projects" className="section-container py-8 sm:py-12">
+    <section id="projects" className="section-container py-12 sm:py-20">
       <Reveal>
-        <p className="font-mono text-sm font-medium text-accent">03. Réalisations</p>
-        <h2 className="section-heading mt-2">Mes projets</h2>
+        <p className="font-mono text-sm font-medium text-accent">{t('projects.kicker')}</p>
+        <h2 className="section-heading mt-2">{t('projects.title')}</h2>
         <p className="section-subheading">
-          Une sélection de projets sur lesquels j’ai travaillé, illustrant mes compétences
-          techniques et ma manière de résoudre des problèmes.
+          {t('projects.subtitle')}
         </p>
       </Reveal>
 
       <Reveal delay={0.1}>
         <div className="mt-10 flex flex-wrap gap-2">
-          {FILTERS.map((filter) => (
+          {filters.map((filter) => (
             <button
               key={filter}
               type="button"
@@ -129,7 +144,7 @@ export default function Projects() {
                     : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
                 }`}
               >
-                {filter}
+                {filter === 'all' ? t('projects.all') : filter}
               </span>
             </button>
           ))}
@@ -142,30 +157,30 @@ export default function Projects() {
       >
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project) => (
-            <ProjectCard key={project.title} project={project} onOpen={setSelectedProject} />
+            <ProjectCard key={project.title} project={project} onOpen={(project) => setSelectedImage(project.image)} />
           ))}
         </AnimatePresence>
       </motion.div>
 
       <div className="mt-10 flex justify-center">
         <a
-          href={portfolio.social.github}
+          href={c.social.github}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-secondary"
         >
           <Github size={16} />
-          Voir tous mes dépôts GitHub
+          {t('projects.allRepos')}
         </a>
       </div>
 
       {filteredProjects.length === 0 && (
         <p className="mt-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
-          Aucun projet dans cette catégorie pour le moment.
+          {t('projects.empty')}
         </p>
       )}
 
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectModal project={selectedProject} onClose={() => setSelectedImage(null)} />
     </section>
   );
 }
