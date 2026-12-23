@@ -24,9 +24,14 @@ export default {
       animation: {
         'fade-in': 'fadeIn 0.6s ease forwards',
         float: 'float 6s ease-in-out infinite',
+        marquee: 'marquee 40s linear infinite',
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
       keyframes: {
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
         fadeIn: {
           '0%': { opacity: 0, transform: 'translateY(12px)' },
           '100%': { opacity: 1, transform: 'translateY(0)' },

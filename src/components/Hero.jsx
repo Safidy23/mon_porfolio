@@ -1,62 +1,48 @@
-import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, Mail, Terminal } from 'lucide-react';
+import { ArrowRight, Code2, Download, Mail } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
-import { useReducedMotion } from '../hooks/useReducedMotion';
 
-const TERMINAL_LINES = [
-  { prompt: '~/portfolio', command: 'whoami' },
-  { output: portfolio.personal.name },
-  { prompt: '~/portfolio', command: 'cat role.txt' },
-  { output: portfolio.personal.title },
-  { prompt: '~/portfolio', command: 'npm run build' },
-  { output: '✓ build ready in 420ms', accent: true },
-];
+const TECH_STRIP = portfolio.skills.flatMap((group) => group.items.map((item) => item.name));
 
-function AnimatedTerminal() {
-  const reducedMotion = useReducedMotion();
-  const [visibleCount, setVisibleCount] = useState(reducedMotion ? TERMINAL_LINES.length : 0);
-
-  useEffect(() => {
-    if (reducedMotion) return undefined;
-    if (visibleCount >= TERMINAL_LINES.length) return undefined;
-
-    const timer = setTimeout(() => setVisibleCount((prev) => prev + 1), 550);
-    return () => clearTimeout(timer);
-  }, [visibleCount, reducedMotion]);
-
+function PortraitCard() {
   return (
-    <div className="glass-panel glow relative w-full max-w-md overflow-hidden rounded-2xl shadow-2xl">
-      <div className="flex items-center gap-2 border-b border-zinc-200/70 bg-zinc-100/70 px-4 py-3 dark:border-white/10 dark:bg-white/[0.04]">
-        <span className="h-3 w-3 rounded-full bg-red-400/80" />
-        <span className="h-3 w-3 rounded-full bg-amber-400/80" />
-        <span className="h-3 w-3 rounded-full bg-emerald-400/80" />
-        <span className="ml-2 flex items-center gap-1.5 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-          <Terminal size={12} />
-          terminal
-        </span>
+    <div className="relative w-full max-w-sm">
+      <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-accent/40 via-transparent to-emerald-500/30 blur-2xl" />
+      <div className="glass-panel glow relative overflow-hidden rounded-[2rem] p-2">
+        <img
+          src={portfolio.personal.avatar}
+          alt={portfolio.personal.name}
+          className="aspect-[4/5] w-full rounded-[1.6rem] object-cover object-[50%_25%]"
+        />
+        <div className="absolute inset-x-5 bottom-5 rounded-2xl border border-white/10 bg-zinc-950/70 p-4 backdrop-blur-md">
+          <p className="flex items-center gap-2 font-mono text-xs text-accent">
+            <Code2 size={14} />
+            {'<developpeur />'}
+          </p>
+          <p className="mt-1 text-sm italic text-zinc-200">« {portfolio.personal.quote} »</p>
+        </div>
       </div>
-      <div className="min-h-[220px] space-y-2 p-5 font-mono text-sm">
-        {TERMINAL_LINES.slice(0, visibleCount).map((line, index) =>
-          line.command ? (
-            <div key={index} className="flex flex-wrap gap-2 text-zinc-500 dark:text-zinc-400">
-              <span className="text-accent">{line.prompt} ❯</span>
-              <span className="text-zinc-800 dark:text-zinc-200">{line.command}</span>
-            </div>
-          ) : (
-            <div
-              key={index}
-              className={
-                line.accent
-                  ? 'pl-1 text-emerald-500 dark:text-emerald-400'
-                  : 'pl-1 text-zinc-700 dark:text-zinc-300'
-              }
-            >
-              {line.output}
-            </div>
-          )
-        )}
-        <span className="inline-block h-4 w-2 animate-pulse bg-accent align-middle" />
+    </div>
+  );
+}
+
+function TechMarquee() {
+  const items = [...TECH_STRIP, ...TECH_STRIP];
+  return (
+    <div
+      className="relative mt-12 overflow-hidden border-y border-zinc-200/70 py-4 dark:border-white/10 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+      aria-label="Technologies utilisées"
+    >
+      <div className="flex w-max animate-marquee gap-10" aria-hidden="true">
+        {items.map((name, index) => (
+          <span
+            key={index}
+            className="font-mono text-sm font-medium text-zinc-500 dark:text-zinc-400"
+          >
+            <span className="mr-10 text-accent">/</span>
+            {name}
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -66,7 +52,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex items-center overflow-hidden pt-24 sm:pt-28"
+      className="relative overflow-hidden pt-24 sm:pt-28"
     >
       <div className="pointer-events-none absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_60%_60%_at_50%_0%,black,transparent)]" />
       <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]" />
@@ -82,21 +68,8 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="mb-6 flex items-center gap-5"
+            className="mb-6"
           >
-            <div className="relative shrink-0">
-              <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-accent to-cyan-500 opacity-70 blur-md" />
-              <img
-                src={portfolio.personal.avatar}
-                alt={portfolio.personal.name}
-                className="relative h-20 w-20 rounded-full border-2 border-white object-cover object-[50%_35%] shadow-xl dark:border-zinc-950 sm:h-24 sm:w-24"
-              />
-              <span className="absolute bottom-0.5 right-0.5 flex h-4 w-4">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-4 w-4 rounded-full border-2 border-white bg-emerald-400 dark:border-zinc-950" />
-              </span>
-            </div>
-
             <div>
               <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">Bonjour, je suis</p>
               <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-zinc-900 dark:text-white sm:text-4xl lg:text-5xl">
@@ -162,11 +135,12 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="flex justify-center lg:justify-end"
         >
-          <div className="animate-float">
-            <AnimatedTerminal />
+          <div className="animate-float motion-reduce:animate-none">
+            <PortraitCard />
           </div>
         </motion.div>
       </div>
+      <TechMarquee />
     </section>
   );
 }

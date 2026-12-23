@@ -5,7 +5,7 @@ import { portfolio } from '../data/portfolio';
 import Reveal from './Reveal';
 import ProjectModal from './ProjectModal';
 
-const FILTERS = ['Tous', 'Web', 'React', 'Laravel', 'PHP', 'Autres'];
+const FILTERS = ['Tous', ...new Set(portfolio.projects.map((project) => project.category))];
 
 const ProjectCard = forwardRef(function ProjectCard({ project, onOpen }, ref) {
   return (
@@ -92,11 +92,6 @@ export default function Projects() {
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === 'Tous') return portfolio.projects;
-    if (activeFilter === 'Autres') {
-      return portfolio.projects.filter(
-        (project) => !['Web', 'React', 'Laravel', 'PHP'].includes(project.category)
-      );
-    }
     return portfolio.projects.filter((project) => project.category === activeFilter);
   }, [activeFilter]);
 
@@ -143,7 +138,7 @@ export default function Projects() {
 
       <motion.div
         layout
-        className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2"
       >
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project) => (
@@ -151,6 +146,18 @@ export default function Projects() {
           ))}
         </AnimatePresence>
       </motion.div>
+
+      <div className="mt-10 flex justify-center">
+        <a
+          href={portfolio.social.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-secondary"
+        >
+          <Github size={16} />
+          Voir tous mes dépôts GitHub
+        </a>
+      </div>
 
       {filteredProjects.length === 0 && (
         <p className="mt-10 text-center text-sm text-zinc-500 dark:text-zinc-400">

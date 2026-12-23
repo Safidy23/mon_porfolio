@@ -30,7 +30,7 @@ export const portfolio = {
   },
 
   stats: [
-    { label: 'Projets réalisés', value: 4 },
+    { label: 'Projets déployés', value: 2 },
     { label: 'Technologies maîtrisées', value: 10 },
     { label: 'Expériences', value: 4 },
   ],
@@ -93,85 +93,40 @@ export const portfolio = {
 
   projects: [
     {
-      title: 'Application Mobile Flutter',
-      description: 'Application mobile développée avec Flutter dans le cadre de ma formation.',
-      details:
-        "Projet réalisé pour mettre en pratique le développement mobile cross-platform avec Flutter, de la conception de l'interface à la logique applicative.",
-      features: [
-        'Interface mobile fluide et responsive',
-        'Navigation entre plusieurs écrans',
-        'Logique applicative en Dart',
-      ],
-      image: '/images/project-placeholder.svg',
-      technologies: ['Flutter'],
-      category: 'Autres',
-      github: '[LIEN GITHUB]',
-      demo: '[LIEN DEMO]',
-    },
-    {
-      title: 'Application Touristique Mobile',
-      description: 'Application mobile de promotion touristique, développée avec Flutter.',
-      details:
-        'Application permettant de découvrir des sites touristiques : présentation des lieux, informations pratiques et navigation intuitive pour les visiteurs.',
-      features: [
-        'Présentation de sites touristiques',
-        'Fiches détaillées par lieu',
-        'Interface intuitive pour les visiteurs',
-      ],
-      image: '/images/project-placeholder.svg',
-      technologies: ['Flutter'],
-      category: 'Autres',
-      github: '[LIEN GITHUB]',
-      demo: '[LIEN DEMO]',
-    },
-    {
-      title: 'Bibliothèque Numérique',
-      description: 'Plateforme web de gestion et de consultation d’ouvrages en ligne.',
-      details:
-        "Application web permettant de centraliser un catalogue d'ouvrages et d'en faciliter la recherche et la consultation en ligne.",
-      features: [
-        'Catalogue d’ouvrages en ligne',
-        'Recherche et consultation de documents',
-        'Interface web responsive',
-      ],
-      image: '/images/project-placeholder.svg',
-      technologies: ['PHP', 'Laravel'],
-      category: 'Laravel',
-      github: '[LIEN GITHUB]',
-      demo: '[LIEN DEMO]',
-    },
-    {
-      title: 'Site d’Établissement Universitaire',
-      description: "Site web de présentation d'un établissement universitaire.",
-      details:
-        "Site vitrine présentant les filières, les formations et les actualités d'un établissement universitaire.",
-      features: [
-        'Présentation des filières et formations',
-        'Actualités et informations pratiques',
-        'Interface web responsive',
-      ],
-      image: '/images/project-placeholder.svg',
-      technologies: ['PHP', 'Laravel'],
-      category: 'PHP',
-      github: '[LIEN GITHUB]',
-      demo: '[LIEN DEMO]',
-    },
-    {
-      title: 'Logiciel de Gestion des Étudiants (en cours)',
+      title: 'TravelMenabe',
       description:
-        'Logiciel de gestion des étudiants, des notes et des résultats — projet en cours de développement.',
+        "Site de promotion touristique du Menabe (Madagascar) : destinations, réservation et contact.",
       details:
-        "Application en cours de réalisation pour la gestion administrative et pédagogique : inscription des étudiants, saisie des notes et génération des résultats.",
+        "Site web multi-pages présentant les merveilles naturelles du Menabe — Tsingy de Bemaraha, Allée des Baobabs, fleuve Tsiribihina et ville de Morondava — avec une page de réservation et un formulaire de contact. Déployé sur GitHub Pages.",
       features: [
-        'Gestion des dossiers étudiants',
-        'Saisie et calcul des notes',
-        'Génération des résultats',
+        'Page dédiée par destination (Tsingy, Baobabs, Tsiribihina, Morondava)',
+        'Page de réservation et page de contact',
+        'Navigation multi-pages et design responsive',
+        'Déploiement continu via GitHub Pages',
       ],
-      image: '/images/project-placeholder.svg',
-      technologies: ['Java'],
-      category: 'Autres',
-      github: '[LIEN GITHUB]',
-      demo: '[LIEN DEMO]',
+      image: '/images/projects/travelmenabe.png',
+      technologies: ['HTML', 'CSS', 'JavaScript'],
+      category: 'Web',
+      github: 'https://github.com/Safidy23/www.voyage.com',
+      demo: 'https://safidy23.github.io/www.voyage.com/',
+    },
+    {
+      title: 'Voyage Explorer',
+      description:
+        'Site vitrine d’agence de voyage : destinations populaires, réservation et formulaire de contact.',
+      details:
+        "Page d'accueil d'une agence de voyage fictive avec une section héros, une liste de destinations populaires et un formulaire de contact. Déployée sur GitHub Pages.",
+      features: [
+        'Section héros avec appel à l’action',
+        'Cartes de destinations populaires',
+        'Formulaire de contact',
+        'Déploiement via GitHub Pages',
+      ],
+      image: '/images/projects/voyage-explorer.png',
+      technologies: ['HTML', 'CSS', 'JavaScript'],
+      category: 'Web',
+      github: 'https://github.com/Safidy23/travel-site',
+      demo: 'https://safidy23.github.io/travel-site/',
     },
   ],
 
