@@ -11,6 +11,9 @@ const LOGOS = {
   Java: 'java',
   'C++': 'cpp',
   Flutter: 'flutter',
+  'Next.js': 'nextjs',
+  TypeScript: 'typescript',
+  Supabase: 'supabase',
   'Android Studio': 'androidstudio',
   MySQL: 'mysql',
   PostgreSQL: 'postgresql',
@@ -36,7 +39,7 @@ export default function TechIcon({ name, size = 20, className = '' }) {
       loading="lazy"
       decoding="async"
       draggable="false"
-      className={`shrink-0 object-contain ${file === 'github' ? 'dark:invert' : ''} ${className}`}
+      className={`shrink-0 object-contain ${file === 'github' || file === 'nextjs' ? 'dark:invert' : ''} ${className}`}
       style={{ width: size, height: size }}
     />
   );

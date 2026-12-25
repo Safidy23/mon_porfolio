@@ -99,6 +99,20 @@ export const content = {
           'Responsive interface',
         ],
       },
+      {
+        description:
+          'Private and secure file storage web application: upload, organise and share documents.',
+        details:
+          'SafeBox is a personal file storage web application built with Next.js and Supabase (authentication, PostgreSQL database and storage). Each user uploads documents, images, videos and music, organises them and finds them again from all their devices. Files are private by default and only shared through a link created by the user. Deployed on Vercel.',
+        features: [
+          'Sign-up, login and password reset',
+          'Drag-and-drop upload (50 MB maximum), sorted into documents, images, videos and music',
+          'Favourites, trash and secure sharing links',
+          'Friends, groups and messaging between users',
+          'Administrator area: users, files and shares',
+          'Light / dark theme and an interface adapted to every screen',
+        ],
+      },
     ],
     experiences: [
       {
@@ -278,6 +292,20 @@ export const content = {
           'Fikarohana ao amin’ny tranonkala',
           'Maody mazava / maizina sy fisafidianana fiteny',
           'Interface mifanaraka amin’ny efijery rehetra',
+        ],
+      },
+      {
+        description:
+          'Rindrambaiko web fitehirizana rakitra manokana sy azo antoka : fametrahana, fandaminana ary fizarana antontan-taratasy.',
+        details:
+          'Ny SafeBox dia rindrambaiko web fitehirizana rakitra manokana, natao tamin’ny Next.js sy Supabase (fanamarinana, angon-drakitra PostgreSQL ary fitehirizana). Ny mpampiasa tsirairay dia mametraka ny antontan-taratasy, sary, horonan-tsary ary mozika, mandamina azy ireo ary mahita azy ireo indray avy amin’ny fitaovana rehetra. Manokana ny rakitra raha tsy misy fanovana, ary tsy zaraina afa-tsy amin’ny rohy noforonin’ny mpampiasa. Napetraka tao amin’ny Vercel.',
+        features: [
+          'Fisoratana anarana, fidirana ary fanovana teny miafina',
+          'Fametrahana rakitra amin’ny fisintonana (50 Mo hatrany), voasokajy ho antontan-taratasy, sary, horonan-tsary ary mozika',
+          'Tiana, vata fanariana ary rohy fizarana azo antoka',
+          'Namana, vondrona ary mailaka eo amin’ny mpampiasa',
+          'Faritra mpitantana : mpampiasa, rakitra ary fizarana',
+          'Lohahevitra mazava / maizina ary interface mifanaraka amin’ny efijery rehetra',
         ],
       },
     ],

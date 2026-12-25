@@ -137,6 +137,26 @@ export const portfolio = {
       github: 'https://github.com/Safidy23/isstm-site',
       demo: 'https://isstm.gasycoder.com',
     },
+    {
+      title: 'SafeBox',
+      description:
+        'Application web de stockage de fichiers privé et sécurisé : dépôt, organisation et partage de documents.',
+      details:
+        'SafeBox est une application web de stockage de fichiers personnel, construite avec Next.js et Supabase (authentification, base de données PostgreSQL et stockage). Chaque utilisateur dépose ses documents, images, vidéos et musiques, les organise et les retrouve depuis tous ses appareils. Les fichiers sont privés par défaut et ne sont partagés que par un lien créé par l’utilisateur. Déployée sur Vercel.',
+      features: [
+        'Inscription, connexion et réinitialisation du mot de passe',
+        'Dépôt de fichiers par glisser-déposer (50 Mo maximum), classés en documents, images, vidéos et musiques',
+        'Favoris, corbeille et liens de partage sécurisés',
+        'Amis, groupes et messagerie entre utilisateurs',
+        'Espace administrateur : utilisateurs, fichiers et partages',
+        'Thème clair / sombre et interface adaptée à tous les écrans',
+      ],
+      image: '/images/projects/safebox.png',
+      technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
+      category: 'Web',
+      github: 'https://github.com/Safidy23/application-stockage-docs',
+      demo: 'https://safebox-seven.vercel.app',
+    },
   ],
 
   experiences: [
