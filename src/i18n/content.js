@@ -75,14 +75,16 @@ export const content = {
     projects: [
       {
         description:
-          'Tourism promotion website for the Menabe region (Madagascar): destinations, booking and contact.',
+          'Tourism website for the Menabe region (Madagascar): destinations, tours, activities, interactive map and booking request.',
         details:
-          'Multi-page website presenting the natural wonders of Menabe — the Bemaraha Tsingy, the Avenue of the Baobabs, the Tsiribihina river and the city of Morondava — with a booking page and a contact form. Deployed on GitHub Pages.',
+          'Menabe Travel is a tourism website dedicated to western Madagascar — baobabs, dry forest, mangroves and coastal villages. It offers destinations, tours, activities and events, with search and filters, a gallery, an interactive map, quote requests and customer accounts. An administration area lets the catalogue be managed. Designed Android-first, installable like an app (PWA) and available in French, English and Malagasy. Deployed on Vercel.',
         features: [
-          'A dedicated page for each destination (Tsingy, Baobabs, Tsiribihina, Morondava)',
-          'Booking page and contact page',
-          'Multi-page navigation and responsive design',
-          'Continuous deployment with GitHub Pages',
+          'Destinations, tours, activities and events with search and filters',
+          'Interactive map and photo gallery',
+          'Quote and booking requests, with request tracking',
+          'Customer accounts and an administration area (catalogue, messages)',
+          'Installable app (PWA), designed Android-first',
+          'French, English and Malagasy, light / dark mode',
         ],
       },
       {
@@ -270,14 +272,16 @@ export const content = {
     projects: [
       {
         description:
-          'Tranonkala fampiroboroboana ny fizahan-tany ao Menabe (Madagasikara) : toerana, famandrihana ary fifandraisana.',
+          'Tranonkala fizahan-tany ho an’ny faritra Menabe (Madagasikara) : toerana, fizaran-dia, hetsika, sarintany mivantana ary fangatahana famandrihana.',
         details:
-          'Tranonkala misy pejy maromaro mampiseho ny hatsaran-tarehin’ny Menabe — ny Tsingy de Bemaraha, ny Lalan’ny Baobab, ny reniranon’i Tsiribihina ary ny tanànan’i Morondava — miaraka amin’ny pejy famandrihana sy fisoratana fifandraisana. Napetraka tao amin’ny GitHub Pages.',
+          'Ny Menabe Travel dia tranonkala fizahan-tany natokana ho an’ny andrefan’i Madagasikara — baobab, ala maina, honko ary vohitra amoron-dranomasina. Manolotra toerana, fizaran-dia, hetsika ary fanaovana, miaraka amin’ny fikarohana sy sivana, galerie, sarintany mivantana, fangatahana vidiny ary kaonty ho an’ny mpanjifa. Misy faritra fitantanana hitantanana ny katalaogy. Natao ho an’ny Android aloha, azo apetraka toy ny rindrambaiko (PWA) ary azo vakiana amin’ny teny frantsay, anglisy ary malagasy. Napetraka tao amin’ny Vercel.',
         features: [
-          'Pejy manokana ho an’ny toerana tsirairay (Tsingy, Baobab, Tsiribihina, Morondava)',
-          'Pejy famandrihana sy pejy fifandraisana',
-          'Fitetezana pejy maro sy endrika mifanaraka amin’ny efijery rehetra',
-          'Fampiakarana tsy tapaka amin’ny GitHub Pages',
+          'Toerana, fizaran-dia, hetsika ary fanaovana miaraka amin’ny fikarohana sy sivana',
+          'Sarintany mivantana sy galerie sary',
+          'Fangatahana vidiny sy famandrihana, miaraka amin’ny fanarahana',
+          'Kaonty ho an’ny mpanjifa sy faritra fitantanana (katalaogy, hafatra)',
+          'Rindrambaiko azo apetraka (PWA), natao ho an’ny Android aloha',
+          'Frantsay, anglisy ary malagasy, maody mazava / maizina',
         ],
       },
       {

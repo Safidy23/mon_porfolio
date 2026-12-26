@@ -13,6 +13,7 @@ const LOGOS = {
   Flutter: 'flutter',
   'Next.js': 'nextjs',
   TypeScript: 'typescript',
+  Vite: 'vite',
   Supabase: 'supabase',
   'Android Studio': 'androidstudio',
   MySQL: 'mysql',

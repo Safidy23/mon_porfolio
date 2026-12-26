@@ -101,22 +101,24 @@ export const portfolio = {
 
   projects: [
     {
-      title: 'TravelMenabe',
+      title: 'Menabe Travel',
       description:
-        "Site de promotion touristique du Menabe (Madagascar) : destinations, réservation et contact.",
+        'Site touristique du Menabe (Madagascar) : destinations, circuits, activités, carte interactive et demande de réservation.',
       details:
-        "Site web multi-pages présentant les merveilles naturelles du Menabe — Tsingy de Bemaraha, Allée des Baobabs, fleuve Tsiribihina et ville de Morondava — avec une page de réservation et un formulaire de contact. Déployé sur GitHub Pages.",
+        'Menabe Travel est un site touristique dédié à l’ouest de Madagascar — baobabs, forêt sèche, mangroves et villages côtiers. Il propose des destinations, des circuits, des activités et des événements, avec recherche et filtres, galerie, carte interactive, demande de devis et comptes clients. Une interface d’administration permet de gérer le catalogue. Pensé d’abord pour Android, installable comme une application (PWA) et disponible en français, anglais et malgache. Déployé sur Vercel.',
       features: [
-        'Page dédiée par destination (Tsingy, Baobabs, Tsiribihina, Morondava)',
-        'Page de réservation et page de contact',
-        'Navigation multi-pages et design responsive',
-        'Déploiement continu via GitHub Pages',
+        'Destinations, circuits, activités et événements avec recherche et filtres',
+        'Carte interactive et galerie photos',
+        'Demande de devis et de réservation, suivi des demandes',
+        'Comptes clients et espace d’administration (catalogue, messages)',
+        'Application installable (PWA), pensée d’abord pour Android',
+        'Français, anglais et malgache, mode clair / sombre',
       ],
-      image: '/images/projects/travelmenabe.png',
-      technologies: ['HTML', 'CSS', 'JavaScript'],
+      image: '/images/projects/tour-menabe.png',
+      technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'Leaflet'],
       category: 'Web',
-      github: 'https://github.com/Safidy23/www.voyage.com',
-      demo: 'https://safidy23.github.io/www.voyage.com/',
+      github: 'https://github.com/Safidy23/tour-menabe',
+      demo: 'https://tour-menabe.vercel.app',
     },
     {
       title: 'ISSTM — Site institutionnel',
