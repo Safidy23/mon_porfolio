@@ -38,7 +38,7 @@ export const portfolio = {
 
   stats: [
     { label: 'Projets déployés', value: 4 },
-    { label: 'Technologies maîtrisées', value: 10 },
+    { label: 'Technologies maîtrisées', value: 18 },
     { label: 'Projets en cours de réalisation', value: 15 },
   ],
 
