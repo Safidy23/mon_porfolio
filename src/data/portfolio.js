@@ -174,7 +174,7 @@ export const portfolio = {
       image: '/images/projects/liveconnex.png',
       technologies: ['Next.js', 'React'],
       category: 'Web',
-      github: '',
+      github: 'https://github.com/Safidy23/liveconnex',
       demo: 'https://liveconnex.vercel.app',
     },
   ],
