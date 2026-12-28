@@ -159,6 +159,24 @@ export const portfolio = {
       github: 'https://github.com/Safidy23/application-stockage-docs',
       demo: 'https://safebox-seven.vercel.app',
     },
+    {
+      title: 'LiveConnex',
+      description:
+        'Application web de réseau social : se connecter, communiquer et partager, en français, anglais et malgache.',
+      details:
+        'LiveConnex est une application web construite avec Next.js, pensée pour connecter les gens, communiquer et partager (« Connecter. Communiquer. Partager. »). Elle propose la création de compte, la connexion et la récupération du mot de passe, un choix de langue FR / EN / MG et peut s’installer sur le téléphone comme une application. Déployée sur Vercel.',
+      features: [
+        'Création de compte, connexion et mot de passe oublié',
+        'Interface disponible en français, anglais et malgache',
+        'Installable sur téléphone (application web progressive)',
+        'Interface responsive adaptée au mobile',
+      ],
+      image: '/images/projects/liveconnex.png',
+      technologies: ['Next.js', 'React'],
+      category: 'Web',
+      github: '',
+      demo: 'https://liveconnex.vercel.app',
+    },
   ],
 
   experiences: [

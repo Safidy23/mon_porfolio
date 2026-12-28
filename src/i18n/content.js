@@ -115,6 +115,18 @@ export const content = {
           'Light / dark theme and an interface adapted to every screen',
         ],
       },
+      {
+        description:
+          'Social web application: connect, communicate and share, in French, English and Malagasy.',
+        details:
+          'LiveConnex is a web application built with Next.js, designed to connect people, communicate and share ("Connect. Communicate. Share."). It offers sign-up, login and password recovery, an FR / EN / MG language choice, and can be installed on a phone like an app. Deployed on Vercel.',
+        features: [
+          'Sign-up, login and forgotten password',
+          'Interface available in French, English and Malagasy',
+          'Installable on a phone (progressive web app)',
+          'Responsive, mobile-friendly interface',
+        ],
+      },
     ],
     experiences: [
       {
@@ -310,6 +322,18 @@ export const content = {
           'Namana, vondrona ary mailaka eo amin’ny mpampiasa',
           'Faritra mpitantana : mpampiasa, rakitra ary fizarana',
           'Lohahevitra mazava / maizina ary interface mifanaraka amin’ny efijery rehetra',
+        ],
+      },
+      {
+        description:
+          'Rindrambaiko web tambajotra sosialy : mifandray, mifampiresaka ary mizara, amin’ny teny frantsay, anglisy ary malagasy.',
+        details:
+          'Ny LiveConnex dia rindrambaiko web natao tamin’ny Next.js, mba hampifandray ny olona, hifampiresaka ary hizara (« Mifandray. Mifampiresaka. Mizara. »). Misy ny famoronana kaonty, ny fidirana ary ny famerenana ny teny miafina, safidin’ny fiteny FR / EN / MG, ary azo apetraka amin’ny finday toy ny rindrambaiko. Napetraka tao amin’ny Vercel.',
+        features: [
+          'Famoronana kaonty, fidirana ary teny miafina hadino',
+          'Interface azo atao amin’ny teny frantsay, anglisy ary malagasy',
+          'Azo apetraka amin’ny finday (rindrambaiko web mandroso)',
+          'Interface mifanaraka amin’ny finday',
         ],
       },
     ],
